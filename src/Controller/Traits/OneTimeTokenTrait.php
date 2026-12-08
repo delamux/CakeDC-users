@@ -35,8 +35,9 @@ trait OneTimeTokenTrait
             try {
                 /** @var \CakeDC\Users\Model\Table\UsersTable $Users */
                 $Users = $this->getUsersTable();
-                /** @uses \CakeDC\Users\Model\Behavior\OneTimeLoginLinkBehavior::sendLoginLink() */
-                $Users->sendLoginLink($email);
+                /** @var \CakeDC\Users\Model\Behavior\OneTimeLoginLinkBehavior $oneTimeLoginLink */
+                $oneTimeLoginLink = $Users->getBehavior('OneTimeLoginLink');
+                $oneTimeLoginLink->sendLoginLink($email);
             } catch (RecordNotFoundException $e) {
                 $this->log(
                     sprintf('A user is trying to get a login link for the email %s but it does not exist.', $email),

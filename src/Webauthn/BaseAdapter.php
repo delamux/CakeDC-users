@@ -14,7 +14,6 @@ use Cose\Algorithm\Signature\ECDSA\ES256K;
 use Cose\Algorithm\Signature\ECDSA\ES384;
 use Cose\Algorithm\Signature\ECDSA\ES512;
 use Cose\Algorithm\Signature\EdDSA\Ed256;
-use Cose\Algorithm\Signature\EdDSA\Ed512;
 use Cose\Algorithm\Signature\RSA\PS256;
 use Cose\Algorithm\Signature\RSA\PS384;
 use Cose\Algorithm\Signature\RSA\PS512;
@@ -238,7 +237,9 @@ class BaseAdapter
                 PS384::create(),
                 PS512::create(),
                 Ed256::create(),
-                Ed512::create(),
+                // Ed512 (-261) is not registered: it is a non-standard construction no WebAuthn
+                // authenticator emits, IANA assigns -261 to TurboSHAKE128, and cose-lib >= 4.9
+                // warns on creating it (it throws from v5).
             );
         }
 
